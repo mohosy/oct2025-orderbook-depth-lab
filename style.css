@@ -1,0 +1,165 @@
+:root {
+  --bg: #07131f;
+  --panel: rgba(11, 23, 36, 0.84);
+  --border: rgba(122, 154, 185, 0.3);
+  --text: #eaf4ff;
+  --muted: #9eb6cc;
+  --bid: #5ee58c;
+  --ask: #ff6f8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 15%, #1e2d43 0%, transparent 35%),
+    radial-gradient(circle at 82% 88%, #30213d 0%, transparent 33%),
+    linear-gradient(160deg, #08131f, #030912);
+}
+
+.shell {
+  width: min(1320px, 96vw);
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 14px;
+}
+
+.hero,
+.panel {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+}
+
+.hero {
+  grid-column: 1 / -1;
+  padding: 18px 22px;
+}
+
+.tag {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.hero h1 {
+  margin: 8px 0;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  padding: 14px;
+}
+
+.left {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.left h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+
+label span {
+  color: #b8cbdf;
+  font-weight: 700;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.buttons {
+  display: grid;
+  gap: 8px;
+}
+
+button {
+  background: linear-gradient(130deg, #1f2938, #334c67);
+  color: var(--text);
+  border: 1px solid rgba(160, 190, 220, 0.5);
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+.metrics,
+.tape {
+  background: rgba(5, 12, 19, 0.66);
+  border: 1px solid rgba(124, 158, 190, 0.25);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.metrics {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tape {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.tape .buy {
+  color: var(--bid);
+}
+
+.tape .sell {
+  color: var(--ask);
+}
+
+.right {
+  display: grid;
+  gap: 10px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(132, 168, 201, 0.3);
+  background: linear-gradient(180deg, #0b1724, #09111a);
+}
+
+@media (max-width: 980px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}

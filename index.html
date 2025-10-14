@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orderbook Depth Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="tag">Market Microstructure</p>
+      <h1>Orderbook Depth Lab</h1>
+      <p>Live simulated limit order book with depth curve, trade tape, and micro-volatility controls.</p>
+    </header>
+
+    <section class="left panel">
+      <h2>Simulation Controls</h2>
+      <label>
+        Volatility
+        <input id="volatility" type="range" min="5" max="95" value="42" />
+        <span id="volatilityVal">42%</span>
+      </label>
+      <label>
+        Liquidity
+        <input id="liquidity" type="range" min="20" max="140" value="78" />
+        <span id="liquidityVal">78%</span>
+      </label>
+      <label>
+        Aggression
+        <input id="aggression" type="range" min="5" max="95" value="34" />
+        <span id="aggressionVal">34%</span>
+      </label>
+      <div class="buttons">
+        <button id="toggleBtn" type="button">Pause</button>
+        <button id="burstBtn" type="button">Liquidity Burst</button>
+        <button id="resetBtn" type="button">Reset Book</button>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <div id="tape" class="tape"></div>
+    </section>
+
+    <section class="right panel">
+      <canvas id="depthCanvas" width="1020" height="420"></canvas>
+      <canvas id="priceCanvas" width="1020" height="240"></canvas>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
